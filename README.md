@@ -10,6 +10,9 @@ On a held-out split of 360 handwritten digits, the native CPU trainer, Intel Vul
 
 Train your first classifier with the six-row example, export convolution and attention gradients, or call your checkpoint from an OpenAI or Claude application. [Portable training guide](PORTABLE.md) · [CPU layers and sparse embeddings](LAYERS.md) · [Downloads](https://github.com/Rahulchaube1/blyxtorch/releases/tag/v0.5.0)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyxtorch](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyxtorch.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyxtorch)
+
 ## Classical simulation of trainable circuits
 
 Simulate trainable Ry/CNOT circuits, differentiate every angle with an adjoint sweep, and export OpenQASM 3 alongside existing CPU and Vulkan workflows. [Commands and worked example](https://github.com/Rahulchaube1/blyxtorch/blob/v0.5.0/SCALE.md) · [Measurements and source data](https://www.blyx-lang.space/articles/training-in-factors)
