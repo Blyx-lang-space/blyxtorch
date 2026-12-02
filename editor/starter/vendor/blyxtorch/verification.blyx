@@ -1,0 +1,51 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use default_model;
+
+
+fn blyxtorch_verification_close(a: f64, b: f64, tol: f64) -> bool { a >= b-tol && a <= b+tol }
+
+pub fn blyxtorch_verify_install() -> i64 {
+    let w=bt_dual(1.0,1.0);
+    let err=bt_sub(bt_mul(w,bt_dual(2.0,0.0)),bt_dual(5.0,0.0));
+    let loss=bt_square(err);
+    if !(at(loss,0)==9.0 && at(loss,1)==-12.0) { return 1; }
+    let quotient=bt_div(bt_mul(w,w),bt_add(w,w));
+    if !(at(quotient,0)==0.5 && at(quotient,1)==0.5) { return 2; }
+    if !(len(bt_div(w,bt_dual(0.0,1.0)))==0) { return 3; }
+    if !(len(bt_mul([],w))==0 && len(bt_relu([0]))==0) { return 4; }
+    if !(at(bt_relu(bt_dual(0.0,2.0)),1)==0.0) { return 5; }
+    if !(blyxtorch_verification_close(at(bt_sigmoid(bt_dual(0.0,2.0)),1),0.5,0.0000000001)) { return 6; }
+    if !(blyxtorch_verification_close(at(bt_tanh(bt_dual(0.1,1.0)),1),0.99006629084744,0.0000000001)) { return 7; }
+    if !(blyxtorch_verification_close(at(bt_softplus(bt_dual(0.0,1.0)),0),0.6931471805599453,0.000000000001)) { return 8; }
+    if !(at(bt_bce_logits(bt_dual(-1000.0,1.0),1.0),0)==1000.0) { return 9; }
+    if !(at(bt_bce_logits(bt_dual(1000.0,1.0),0.0),1)==1.0) { return 10; }
+    if !(at(bt_bce_logits(bt_dual(40.0,1.0),1.0),1)<0.0) { return 11; }
+    if !(len(bt_bce_logits(w,2.0))==0) { return 12; }
+    let p=bt_init(7); let x=[1.0,0.0];
+    if !(bt_parameters()==17 && bt_inputs()==2 && bt_outputs()==1) { return 13; }
+    if !(len(bt_predict(p,x))==1 && len(bt_loss_grad(p,x,[1]))==18) { return 14; }
+    if !(len(bt_predict([],x))==0 && len(bt_predict(p,[1]))==0) { return 15; }
+    if !(len(bt_loss_grad(p,x,[2]))==0 && len(bt_loss_grad(p,x,[]))==0) { return 16; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn blyxtorch_check_name(code: i64) -> str {
+    if code == 1 { return "reused-node chain rule"; }
+    if code == 2 { return "division"; }
+    if code == 3 { return "division domain"; }
+    if code == 4 { return "dual shape validation"; }
+    if code == 5 { return "ReLU at zero"; }
+    if code == 6 { return "sigmoid gradient"; }
+    if code == 7 { return "tanh gradient"; }
+    if code == 8 { return "softplus"; }
+    if code == 9 { return "BCE on extreme negative logit"; }
+    if code == 10 { return "BCE on extreme positive logit"; }
+    if code == 11 { return "BCE retains small gradient"; }
+    if code == 12 { return "invalid label"; }
+    if code == 13 { return "default layout"; }
+    if code == 14 { return "default model API"; }
+    if code == 15 { return "inference shape checks"; }
+    if code == 16 { return "training shape checks"; }
+    ""
+}

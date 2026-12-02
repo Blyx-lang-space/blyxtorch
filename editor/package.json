@@ -2,7 +2,7 @@
   "name": "blyxtorch",
   "displayName": "BlyxTorch",
   "description": "Train neural networks and simulate differentiable Ry/CNOT circuits in Blyx. Includes native trainers, editable projects and OpenQASM 3 export.",
-  "version": "0.5.0",
+  "version": "0.5.2",
   "publisher": "RahulChaube",
   "license": "(MIT OR Apache-2.0)",
   "icon": "logo.png",
@@ -42,6 +42,10 @@
       {
         "language": "blyx",
         "path": "./snippets/projects.json"
+      },
+      {
+        "language": "jsonc",
+        "path": "./checks/tasks-snippets.json"
       }
     ],
     "walkthroughs": [

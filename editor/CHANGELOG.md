@@ -1,5 +1,9 @@
 # Changes
 
+## 0.5.2
+
+Check the installed Blyx package from VS Code, run the supplied project and compare its output with the bundled reference. The native trainers, GPU helper and editable projects remain available.
+
 ## 0.4.0
 
 Adds native feature classifiers, multi-output regression, optional device training and portable convolution and attention graphs. Existing sparse checkpoints load faster.

@@ -1,5 +1,21 @@
 # BlyxTorch
 
+## Check BlyxTorch 0.5.2 in VS Code
+
+This editor includes the exact Blyx framework source and its installation checks. Open a trusted desktop workspace with the general Blyx CLI, its native toolchain and a host linker available. The command below uses the general CLI's `native-run` command. [CLI installation](https://www.blyx-lang.space/download)
+
+1. Create an empty `.vscode/tasks.json`. Choose **Snippets: Fill File with Snippet** and select **Verify BlyxTorch (workspace tasks)**. If you have a tasks array already, insert the **Verify bundled BlyxTorch (one task)** snippet there.
+2. Choose **Tasks: Run Task → Blyx: Verify bundled BlyxTorch**. On success the terminal prints `blyxtorch: installation checks passed`. On failure the command reports the failed check and exits with code 1.
+3. To check a project copy, run `nest add blyxtorch@0.5.2` and choose the installed-package task matching your project's `vendor` or `src/vendor` directory.
+
+The extension's `starter` directory is also a complete project. Copy it to a writable folder, open that folder in VS Code, and choose **Tasks: Run Task → Blyx: Run supplied example**. Compare the terminal output with `expected.txt`.
+
+```sh
+blyxc native-run vendor/blyxtorch/verify_install.blyx
+```
+
+In a Blyx test, import `vendor::blyxtorch::verification` and call `blyxtorch_verify_install()`. The result is zero on success or the number of the first failed check. [Package and source files](https://nest.blyx-lang.space/packages/blyxtorch.html)
+
 Train a classifier, fit a multi-output regression or run a convolution and transformer demo. The extension bundles BlyxTorch 0.5.0 for Windows x64, Linux x64 and macOS arm64. Native CPU training works offline. Optional device training uses an installed IREE or OpenXLA runtime. The Blyx Language dependency provides syntax highlighting and **Blyx: Run File**. [Portable training examples](https://github.com/Rahulchaube1/blyxtorch/blob/v0.5.0/PORTABLE.md) · [CPU and GPU experiments](https://www.blyx-lang.space/articles/blyxtorch-portable-training)
 
 ## Classical simulation of trainable circuits
