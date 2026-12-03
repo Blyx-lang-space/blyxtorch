@@ -1,0 +1,44 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use weighted_logits;
+
+fn batch_numbers(raw: str) -> vector {
+    if raw == "[]" { return []; }
+    let parts = text_split(raw, ",");
+    let mut result = buffer_fill(args_len(parts), 0.0);
+    let mut i = 0;
+    while i < args_len(parts) {
+        let part = args_at(parts, i);
+        if !text_is_number(part) { return []; }
+        result = buffer_set(result, i, text_number(part));
+        i += 1;
+    }
+    result
+}
+
+pub fn blyxtorch_batch_header() -> str { "logits\tlabels\tweights" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn blyxtorch_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 3 { return [-1]; }
+    let raw_logits = text_trim(args_at(fields, 0));
+    let logits = batch_numbers(raw_logits);
+    if len(logits) == 0 && raw_logits != "[]" { return [1]; }
+    let raw_labels = text_trim(args_at(fields, 1));
+    let labels = batch_numbers(raw_labels);
+    if len(labels) == 0 && raw_labels != "[]" { return [2]; }
+    let raw_weights = text_trim(args_at(fields, 2));
+    let weights = batch_numbers(raw_weights);
+    if len(weights) == 0 && raw_weights != "[]" { return [3]; }
+    let result = bt_weighted_logit_batch(logits, labels, weights);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}

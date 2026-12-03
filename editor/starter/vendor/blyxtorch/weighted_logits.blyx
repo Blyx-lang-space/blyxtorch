@@ -1,0 +1,43 @@
+use blyxtorch;
+
+// Return weighted mean binary cross entropy and its derivative under a shared logit shift.
+// Normalize weights before adding so positive weights can be as large as an f64 permits.
+pub fn bt_weighted_logit_batch(logits: vector, labels: vector, weights: vector) -> vector {
+    let count = len(logits);
+    if count == 0 || len(labels) != count || len(weights) != count { return []; }
+    let mut scale = 0.0;
+    let mut i = 0;
+    while i < count {
+        let weight = at(weights, i);
+        let label = at(labels, i);
+        if !btx_finite(at(logits, i)) || !btx_finite(weight) || weight < 0.0 || !(label >= 0.0 && label <= 1.0) {
+            return [];
+        }
+        if weight > scale { scale = weight; }
+        i += 1;
+    }
+    if scale == 0.0 { return []; }
+    let mut mass = 0.0;
+    i = 0;
+    while i < count { mass += at(weights, i) / scale; i += 1; }
+    let mut loss = 0.0;
+    let mut slope = 0.0;
+    let mut loss_error = 0.0;
+    let mut slope_error = 0.0;
+    i = 0;
+    while i < count {
+        let fraction = (at(weights, i) / scale) / mass;
+        let logit = at(logits, i);
+        let label = at(labels, i);
+        let loss_term = fraction * btx_bce_value(logit, label) - loss_error;
+        let next_loss = loss + loss_term;
+        loss_error = (next_loss - loss) - loss_term;
+        loss = next_loss;
+        let slope_term = fraction * btx_bce_slope(logit, label) - slope_error;
+        let next_slope = slope + slope_term;
+        slope_error = (next_slope - slope) - slope_term;
+        slope = next_slope;
+        i += 1;
+    }
+    [loss, slope]
+}

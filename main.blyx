@@ -1,3 +1,4 @@
+use batch_file;
 use std::cli;
 use emit;
 use default_model;
@@ -7,6 +8,10 @@ use quantum_cli;
 use layer_graph;
 fn main() {
     let args=cli_args();
+    if args_len(args) > 0 && args_at(args, 0) == "batch" {
+        if args_len(args) != 2 { stderr_line("Usage: blyxtorch batch FILE.tsv"); process_exit(2); }
+        process_exit(blyxtorch_batch_file(args_at(args, 1)));
+    }
     if bt_quantum_command(args) { return; }
     if bt_layer_graph_command(args) { return; }
     if bt_probe_command(args) { return; }
@@ -19,6 +24,7 @@ fn main() {
         btx_emit(args_at(args,1),args_at(args,2),args_at(args,3),exe_dir()); return;
     }
     if args_len(args)==0 || args_at(args,0)=="--help" || args_at(args,0)=="help" {
+        println!("blyxtorch batch FILE.tsv");
         println!("q-expect|q-grad|q-qasm QUBITS READOUT ANGLES_CSV | q-fit QUBITS READOUT ANGLES_CSV TARGET RATE STEPS");
         println!("blyxtorch emit WIDTHS mse|binary|softmax tanh|relu|sigmoid > model.blyx");
         println!("The bundled model has two inputs, four hidden units and one binary output.");

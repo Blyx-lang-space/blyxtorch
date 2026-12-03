@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(blyxtorch_batch_header());
+    println!(blyxtorch_batch_record("0,0\t0,1\t1,3"));
+    println!(blyxtorch_batch_record("1000,-1000\t1,0\t1e+308,1e+308"));
+}

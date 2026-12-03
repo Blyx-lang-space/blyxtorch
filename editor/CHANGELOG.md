@@ -1,5 +1,9 @@
 # Changes
 
+## 0.6.0
+
+Run the bundled weighted-logit batch example or the original starter from the Blyx Language framework example command. A workspace task runs the batch program with the general CLI. The editor includes the versioned 0.6.0 framework sources, native trainers and examples.
+
 ## 0.5.2
 
 Check the installed Blyx package from VS Code, run the supplied project and compare its output with the bundled reference. The native trainers, GPU helper and editable projects remain available.

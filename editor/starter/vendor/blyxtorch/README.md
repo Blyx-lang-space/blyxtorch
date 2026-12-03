@@ -183,3 +183,14 @@ To call the 16 checks from your own Blyx test program, import `vendor::blyxtorch
 The [Blyx framework editor source](https://github.com/Rahulchaube1/blyxxxx/tree/framework-editors-2026.12/editors/frameworks) also documents the editor editions.
 
 <!-- /blyx-installation-check -->
+
+<!-- blyx-batch-api -->
+## Batch records
+
+Import `vendor::blyxtorch::batch` and call `blyxtorch_batch_record(row)` to apply `bt_weighted_logit_batch` to one tab-separated record. The columns, in order, are `logits`, `labels`, `weights`. Numeric vector fields use comma-separated finite numbers or `[]`. The result starts with zero followed by the operation's numeric output. Boolean decisions use 1 and 0. A positive first value gives the one-based index of a malformed field. Status −1 identifies the wrong column count and −2 an empty vector result from the domain operation.
+
+To process a UTF-8 file, run `blyxc native-run vendor/blyxtorch/batch_cli.blyx -- vendor/blyxtorch/batch_sample.tsv` from the extracted Nest package. The first line must match `blyxtorch_batch_header()`. Every following physical line produces its line number, status and any output fields. The command continues past rejected rows, then exits with 0 for success, 1 for row errors, or 2 for an incorrect header or missing file. It reads one file into memory.
+
+For in-memory binary classification, import `weighted_logits` and call `bt_weighted_logit_batch(logits, labels, weights)`. The two results are weighted mean binary cross entropy and its derivative with respect to a shared additive logit offset. Normalization uses the largest weight, so two weights of 1e308 are supported. Zero individual weights are allowed. The function returns an empty vector for mismatched lengths, an empty input, non-finite coordinates, targets outside [0, 1], negative weights or all-zero weights.
+
+The packaged native executable also accepts `blyxtorch batch FILE.tsv`.
