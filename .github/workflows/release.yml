@@ -40,7 +40,7 @@ jobs:
         run: |
           mkdir -p build dist
           blyxc build main.blyx -o build/${{ matrix.file }}
-          cp batch*.blyx batch_sample.tsv batch_example.expected.txt weighted_logits.blyx blyxtorch.blyx training.blyx tensor_ops.blyx convolution.blyx attention.blyx transformer.blyx embedding.blyx sequence_example.blyx probe.blyx probe_cli.blyx probe_graph.blyx layer_graph.blyx numeric_io.blyx LAYERS.md PORTABLE.md quantum.blyx quantum_cli.blyx quantum_study.blyx scale_example.blyx SCALE.md build/
+          cp window*.blyx batch*.blyx batch_sample.tsv batch_example.expected.txt window_sample.tsv window_example.expected.txt weighted_logits.blyx blyxtorch.blyx training.blyx tensor_ops.blyx convolution.blyx attention.blyx transformer.blyx embedding.blyx sequence_example.blyx probe.blyx probe_cli.blyx probe_graph.blyx layer_graph.blyx numeric_io.blyx LAYERS.md PORTABLE.md quantum.blyx quantum_cli.blyx quantum_study.blyx scale_example.blyx SCALE.md build/
           study=build/quantum-study
           if [[ "$RUNNER_OS" == Windows ]]; then study="$study.exe"; fi
           blyxc build quantum_study.blyx -o "$study"
@@ -49,10 +49,12 @@ jobs:
       - name: Check batch records and the native command
         shell: bash
         run: |
+          blyxc native-run window_tests.blyx
           blyxc native-run batch_tests.blyx
           expected=$(sed -n 's/^version = "\([^"]*\)"/\1/p' Blyx.toml)
           test "$(build/${{ matrix.file }} --version | tr -d '\r')" = "BlyxTorch $expected"
           diff -u <(blyxc native-run batch_cli.blyx -- batch_sample.tsv | tr -d '\r') <(build/${{ matrix.file }} batch batch_sample.tsv | tr -d '\r')
+          diff -u <(build/${{ matrix.file }} batch batch_sample.tsv | tr -d '\r') <(build/${{ matrix.file }} batch window_sample.tsv | tr -d '\r')
       - run: python reference-tools/test_cli.py --source . --exe build/${{ matrix.file }}
       - run: python reference-tools/test_embeddings.py build/${{ matrix.file }}
       - run: python reference-tools/test_portable.py build/${{ matrix.file }}
@@ -171,7 +173,7 @@ jobs:
         with:
           files: dist/*
           body: |
-            The native command now accepts `blyxtorch batch batch_sample.tsv`. Every input row produces its physical line number, status and domain result. Rejected rows leave later input available for processing. The Windows x64, Linux x64 and macOS ARM64 packages include a working example.
+            The BlyxTorch batch command now reads wider TSV exports with named columns in any order. Missing or duplicate required fields reject the header, and row-level diagnostics retain their physical line numbers. The three native downloads include a reordered working example.
             The new weighted binary logit loss API reports mean cross entropy and the gradient under a shared logit shift.
 
             Train and differentiate real-amplitude Ry/CNOT circuits on CPU, or export a measured circuit to OpenQASM 3. Includes native trainers, a benchmark executable and the universal desktop editor. Existing CPU and Vulkan training commands remain available.

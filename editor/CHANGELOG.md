@@ -1,5 +1,9 @@
 # Changes
 
+## 0.7.0
+
+Use **Blyx: Run Installed Framework Example** with Blyx Language 1.6.0 to compare the new window example with its packaged expected output. The starter also includes a process task to run the window example directly with the general CLI.
+
 ## 0.6.0
 
 Run the bundled weighted-logit batch example or the original starter from the Blyx Language framework example command. A workspace task runs the batch program with the general CLI. The editor includes the versioned 0.6.0 framework sources, native trainers and examples.

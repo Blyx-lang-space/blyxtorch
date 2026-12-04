@@ -65,6 +65,19 @@
         "cwd": "${workspaceFolder}"
       },
       "problemMatcher": []
+    },
+    {
+      "label": "Blyx: Run bundled BlyxTorch window example",
+      "type": "process",
+      "command": "blyxc",
+      "args": [
+        "native-run",
+        "${extensionInstallFolder:RahulChaube.blyxtorch}/starter/vendor/blyxtorch/window_example.blyx"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
     }
   ]
 }

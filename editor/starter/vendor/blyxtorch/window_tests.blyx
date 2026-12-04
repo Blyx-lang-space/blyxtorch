@@ -1,0 +1,36 @@
+use weighted_logits;
+use std::cli;
+use std::text;
+use window;
+use batch;
+
+fn main() {
+    let binding = blyxtorch_bind_columns("trace_id\tweights\tlabels\tlogits");
+    let result = blyxtorch_bound_record(binding, "request-42\t1,3\t0,1\t0,0");
+
+    let a0 = blyxtorch_batch_record("0,0\t0,1\t1,3");
+    let b0 = blyxtorch_bound_record(binding, "request-42\t1,3\t0,1\t0,0");
+    if len(a0) != len(b0) || at(a0, 0) != 0.0 { process_exit(1); }
+    let mut pos0 = 0; while pos0 < len(a0) { if at(a0, pos0) != at(b0, pos0) { process_exit(2); } pos0 += 1; }
+    let a1 = blyxtorch_batch_record("1000,-1000\t1,0\t1e+308,1e+308");
+    let b1 = blyxtorch_bound_record(binding, "request-42\t1e+308,1e+308\t1,0\t1000,-1000");
+    if len(a1) != len(b1) || at(a1, 0) != 0.0 { process_exit(1); }
+    let mut pos1 = 0; while pos1 < len(a1) { if at(a1, pos1) != at(b1, pos1) { process_exit(2); } pos1 += 1; }
+    if args_len(blyxtorch_bind_columns("trace_id\tweights\tlabels\tlogits\tlogits")) != 0 { process_exit(3); }
+    if args_len(blyxtorch_bind_columns("trace_id")) != 0 { process_exit(4); }
+    if at(blyxtorch_bound_record(binding, "too short"), 0) != -1.0 { process_exit(5); }
+    if at(blyxtorch_bound_record(args_new(), ""), 0) != -1.0 { process_exit(6); }
+
+    let gradient = bt_weighted_logit_gradients([0, 0], [0, 1], [1, 3]);
+    if len(gradient) != 2 || at(gradient, 0) != 0.125 || at(gradient, 1) != -0.375 { process_exit(7); }
+    let huge = bt_weighted_logit_gradients([-1000, 1000], [1, 0], [1e308, 1e308]);
+    if at(huge, 0) != -0.5 || at(huge, 1) != 0.5 { process_exit(8); }
+    if len(bt_weighted_logit_gradients([0], [1], [0])) != 0 { process_exit(9); }
+    let zero = bt_weighted_logit_gradients([0, 0], [1, 0], [0, 1]);
+    if at(zero, 0) != 0.0 || at(zero, 1) != 0.5 { process_exit(10); }
+    let plus = bt_weighted_logit_batch([0.700001, -2.0], [0.25, 1], [2, 1]);
+    let minus = bt_weighted_logit_batch([0.699999, -2.0], [0.25, 1], [2, 1]);
+    let analytic = bt_weighted_logit_gradients([0.7, -2.0], [0.25, 1], [2, 1]);
+    let delta = (at(plus, 0) - at(minus, 0)) / 0.000002 - at(analytic, 0);
+    if !(delta > -0.00000001 && delta < 0.00000001) { process_exit(11); }
+}

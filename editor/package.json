@@ -2,7 +2,7 @@
   "name": "blyxtorch",
   "displayName": "BlyxTorch",
   "description": "Train neural networks and simulate differentiable Ry/CNOT circuits in Blyx. Includes native trainers, editable projects and OpenQASM 3 export.",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "publisher": "RahulChaube",
   "license": "(MIT OR Apache-2.0)",
   "icon": "logo.png",
@@ -65,7 +65,7 @@
           {
             "id": "native",
             "title": "Train and evaluate a classifier",
-            "description": "Extract the starter and open BlyxTorch.code-workspace. Choose Terminal → Run Task → BlyxTorch: Evaluate print queue.\n[Download both projects](https://github.com/Rahulchaube1/blyxtorch/releases/download/v0.6.0/blyxtorch-projects-0.6.0.zip)",
+            "description": "Extract the starter and open BlyxTorch.code-workspace. Choose Terminal → Run Task → BlyxTorch: Evaluate print queue.\n[Download both projects](https://github.com/Rahulchaube1/blyxtorch/releases/download/v0.7.0/blyxtorch-projects-0.7.0.zip)",
             "media": {
               "markdown": "walkthrough/queue.md"
             }
@@ -86,7 +86,8 @@
     "slug": "blyxtorch",
     "examples": [
       "starter",
-      "batch"
+      "batch",
+      "window"
     ]
   }
 }

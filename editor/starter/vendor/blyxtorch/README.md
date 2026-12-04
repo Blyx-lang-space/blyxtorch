@@ -194,3 +194,12 @@ To process a UTF-8 file, run `blyxc native-run vendor/blyxtorch/batch_cli.blyx -
 For in-memory binary classification, import `weighted_logits` and call `bt_weighted_logit_batch(logits, labels, weights)`. The two results are weighted mean binary cross entropy and its derivative with respect to a shared additive logit offset. Normalization uses the largest weight, so two weights of 1e308 are supported. Zero individual weights are allowed. The function returns an empty vector for mismatched lengths, an empty input, non-finite coordinates, targets outside [0, 1], negative weights or all-zero weights.
 
 The packaged native executable also accepts `blyxtorch batch FILE.tsv`.
+
+<!-- blyx-window-api -->
+## Read named TSV columns
+
+The batch command also accepts a wider table with the required columns in any order. For this operation include `logits, labels, weights`. Extra fields such as a trace identifier are ignored. Missing or repeated required column names reject the header. A row with a different physical field count receives status −1, and subsequent rows still run. Field-specific errors use the original operation's parameter order.
+
+For imports, call `blyxtorch_bind_columns(header)` once and pass the result to `blyxtorch_bound_record(binding, row)` from `vendor::blyxtorch::window`. An empty binding signals an invalid header. Run `blyxc native-run vendor/blyxtorch/batch_cli.blyx -- vendor/blyxtorch/window_sample.tsv` to try a reordered export.
+
+Import `vendor::blyxtorch::weighted_logits` for `bt_weighted_logit_gradients(logits, labels, weights)`. It returns a separate derivative for each logit in a sample-weighted binary cross-entropy objective. With two zero logits, labels 0 and 1, and weights 1 and 3, those derivatives are 0.125 and −0.375. Zero-weight examples contribute zero; zero total mass or invalid inputs yield an empty vector.

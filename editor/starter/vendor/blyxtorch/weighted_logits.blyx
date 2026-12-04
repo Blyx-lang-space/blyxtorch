@@ -1,25 +1,15 @@
+use std::buffer;
 use blyxtorch;
 
 // Return weighted mean binary cross entropy and its derivative under a shared logit shift.
 // Normalize weights before adding so positive weights can be as large as an f64 permits.
 pub fn bt_weighted_logit_batch(logits: vector, labels: vector, weights: vector) -> vector {
+    let totals = bt_weight_scale(logits, labels, weights);
+    if len(totals) == 0 { return []; }
+    let scale = at(totals, 0);
+    let mass = at(totals, 1);
     let count = len(logits);
-    if count == 0 || len(labels) != count || len(weights) != count { return []; }
-    let mut scale = 0.0;
     let mut i = 0;
-    while i < count {
-        let weight = at(weights, i);
-        let label = at(labels, i);
-        if !btx_finite(at(logits, i)) || !btx_finite(weight) || weight < 0.0 || !(label >= 0.0 && label <= 1.0) {
-            return [];
-        }
-        if weight > scale { scale = weight; }
-        i += 1;
-    }
-    if scale == 0.0 { return []; }
-    let mut mass = 0.0;
-    i = 0;
-    while i < count { mass += at(weights, i) / scale; i += 1; }
     let mut loss = 0.0;
     let mut slope = 0.0;
     let mut loss_error = 0.0;
@@ -40,4 +30,41 @@ pub fn bt_weighted_logit_batch(logits: vector, labels: vector, weights: vector) 
         i += 1;
     }
     [loss, slope]
+}
+
+fn bt_weight_scale(logits: vector, labels: vector, weights: vector) -> vector {
+    let count = len(logits);
+    if count == 0 || len(labels) != count || len(weights) != count { return []; }
+    let mut scale = 0.0;
+    let mut i = 0;
+    while i < count {
+        let weight = at(weights, i);
+        let label = at(labels, i);
+        if !btx_finite(at(logits, i)) || !btx_finite(weight) || weight < 0.0 || !(label >= 0.0 && label <= 1.0) {
+            return [];
+        }
+        if weight > scale { scale = weight; }
+        i += 1;
+    }
+    if scale == 0.0 { return []; }
+    let mut mass = 0.0;
+    i = 0;
+    while i < count { mass += at(weights, i) / scale; i += 1; }
+    [scale, mass]
+}
+
+// Partial derivatives of weighted mean BCE with respect to each independent logit.
+pub fn bt_weighted_logit_gradients(logits: vector, labels: vector, weights: vector) -> vector {
+    let totals = bt_weight_scale(logits, labels, weights);
+    if len(totals) == 0 { return []; }
+    let scale = at(totals, 0);
+    let mass = at(totals, 1);
+    let mut grad = buffer_fill(len(logits), 0.0);
+    let mut i = 0;
+    while i < len(logits) {
+        let weight = (at(weights, i) / scale) / mass;
+        grad = buffer_set(grad, i, weight * btx_bce_slope(at(logits, i), at(labels, i)));
+        i += 1;
+    }
+    grad
 }
