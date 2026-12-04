@@ -74,4 +74,4 @@ console.log(local.class_index);
 
 Your application decides which executable and checkpoint the tool may use. Supply features from the same pipeline as training. A generated list of numbers is a poor substitute for a real embedding or a measured signal. The bridge was checked against local protocol fixtures. Calling a hosted API requires your own account and credentials. The checkpoint trained here belongs to your local classifier. [OpenAI function calling](https://developers.openai.com/api/docs/guides/function-calling) · [Anthropic client tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
 
-[Read the experiment and see the measurements](https://www.blyx-lang.space/articles/blyxtorch-portable-training) · [Reproduce the checks](https://github.com/Rahulchaube1/blyxtorch-verification)
+[Read the experiment and see the measurements](https://www.blyx-lang.space/articles/blyxtorch-portable-training) · [Reproduce the checks](https://github.com/Blyx-lang-space/blyxtorch-verification)

@@ -4,7 +4,7 @@ Each layer rotates every qubit about Y, then applies an ascending chain of neare
 
 ## Try the native command
 
-Extract the archive for your platform from the [BlyxTorch 0.5.0 release](https://github.com/Rahulchaube1/blyxtorch/releases/tag/v0.5.0). Add its directory to PATH or use the executable’s full path. Run the fixture commands from the extracted directory.
+Extract the archive for your platform from the [BlyxTorch 0.5.0 release](https://github.com/Blyx-lang-space/blyxtorch/releases/tag/v0.5.0). Add its directory to PATH or use the executable’s full path. Run the fixture commands from the extracted directory.
 
 ~~~sh
 blyxtorch q-expect 2 1 0.3,-0.7,0.2,0.6

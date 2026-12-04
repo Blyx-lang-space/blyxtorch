@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          repository: Rahulchaube1/blyxtorch-verification
+          repository: Blyx-lang-space/blyxtorch-verification
           ref: 4a4ab37aa6f966d3c8b85440d5620637bf9d88df
           path: reference-tools
           persist-credentials: false
@@ -85,7 +85,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          repository: Rahulchaube1/blyxtorch-verification
+          repository: Blyx-lang-space/blyxtorch-verification
           ref: 4a4ab37aa6f966d3c8b85440d5620637bf9d88df
           path: reference-tools
           persist-credentials: false
@@ -178,4 +178,4 @@ jobs:
 
             Train and differentiate real-amplitude Ry/CNOT circuits on CPU, or export a measured circuit to OpenQASM 3. Includes native trainers, a benchmark executable and the universal desktop editor. Existing CPU and Vulkan training commands remain available.
 
-            [Circuit guide](https://github.com/Rahulchaube1/blyxtorch/blob/v0.5.0/SCALE.md) · [Experiments and raw results](https://www.blyx-lang.space/articles/training-in-factors)
+            [Circuit guide](https://github.com/Blyx-lang-space/blyxtorch/blob/v0.5.0/SCALE.md) · [Experiments and raw results](https://www.blyx-lang.space/articles/training-in-factors)

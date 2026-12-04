@@ -46,7 +46,7 @@ A block consumes `[tokens, width]` and returns the same shape. It applies per-to
 
 For a block of width `D` and feed-forward width `F`, the parameter count is `4D² + 2DF + 9D + F`. The parameter order is Q, K, V, attention output, feed-forward expansion, feed-forward contraction, first normalization and second normalization. Within each affine layer weights use `[output,input]` order followed by biases. Each normalization stores gain then bias and uses epsilon 0.00001. Stack blocks by passing one block's output into the next and propagating input gradients in reverse order.
 
-Attention subtracts each row's largest score before taking exponentials. Backward recomputes one row of attention probabilities at a time. Attention arithmetic still grows quadratically with sequence length. This release uses single-process CPU f64 and full in-memory dense weights. GPU kernels, mixed precision and distributed dense training remain future work. [Independent PyTorch comparison](https://github.com/Rahulchaube1/blyxtorch-verification/blob/2307476b713b4ba0cdde4e8d59845b83ede0585f/layer_reference.py)
+Attention subtracts each row's largest score before taking exponentials. Backward recomputes one row of attention probabilities at a time. Attention arithmetic still grows quadratically with sequence length. This release uses single-process CPU f64 and full in-memory dense weights. GPU kernels, mixed precision and distributed dense training remain future work. [Independent PyTorch comparison](https://github.com/Blyx-lang-space/blyxtorch-verification/blob/2307476b713b4ba0cdde4e8d59845b83ede0585f/layer_reference.py)
 
 ## Sparse embeddings and checkpoint files
 
@@ -61,7 +61,7 @@ blyxtorch embedding-get trained.bt 1000000000000
 # [-1.0, -2.0, -3.0, -4.0]
 ```
 
-The checkpoint test addresses **36,028,797,018,963,980** possible scalar weights. It updates two neighboring rows, reopens the file in a fresh process, checks all eight learned values and verifies an untouched row. The Windows fixture occupied 86 bytes including its header. [Checkpoint regression test](https://github.com/Rahulchaube1/blyxtorch-verification/blob/2307476b713b4ba0cdde4e8d59845b83ede0585f/test_embeddings.py)
+The checkpoint test addresses **36,028,797,018,963,980** possible scalar weights. It updates two neighboring rows, reopens the file in a fresh process, checks all eight learned values and verifies an untouched row. The Windows fixture occupied 86 bytes including its header. [Checkpoint regression test](https://github.com/Blyx-lang-space/blyxtorch-verification/blob/2307476b713b4ba0cdde4e8d59845b83ede0585f/test_embeddings.py)
 
 ## Dense capacity and verification
 

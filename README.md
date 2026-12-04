@@ -4,18 +4,18 @@
 
 **Implementation language: [Blyx](https://www.blyx-lang.space/).**
 
-Fit a classifier on fixed embeddings, predict several continuous targets, or train convolution and transformer layers in Blyx. The native CPU path needs one executable. Version **0.5.0** adds optional Vulkan GPU training, portable StableHLO graphs and a checkpoint format shared between native and device trainers.
+Fit a classifier on fixed embeddings, predict several continuous targets, or train convolution and transformer layers in Blyx. The native CPU path needs one executable. BlyxTorch **0.7.0** adds weighted binary cross-entropy for logits and accepts training records with reordered TSV columns. It also provides optional Vulkan GPU training, portable StableHLO graphs and a checkpoint format shared by the native and device trainers.
 
 On a held-out split of 360 handwritten digits, the native CPU trainer, Intel Vulkan GPU and a matched PyTorch model each recognized 332. A second experiment tests heating and cooling load estimates on previously unseen simulated building geometries. The release article includes the splits, timings, hardware and raw measurements. [Experiment and graphs](https://www.blyx-lang.space/articles/blyxtorch-portable-training)
 
-Train your first classifier with the six-row example, export convolution and attention gradients, or call your checkpoint from an OpenAI or Claude application. [Portable training guide](PORTABLE.md) · [CPU layers and sparse embeddings](LAYERS.md) · [Downloads](https://github.com/Rahulchaube1/blyxtorch/releases/tag/v0.5.0)
+Train your first classifier with the six-row example, export convolution and attention gradients, or call your checkpoint from an OpenAI or Claude application. [Portable training guide](PORTABLE.md) · [CPU layers and sparse embeddings](LAYERS.md) · [Downloads](https://github.com/Blyx-lang-space/blyxtorch/releases/tag/v0.7.0)
 
 <!-- blyx-repository-traffic -->
 [![GitHub views, clones, stars and forks for blyxtorch](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyxtorch.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyxtorch)
 
 ## Classical simulation of trainable circuits
 
-Simulate trainable Ry/CNOT circuits, differentiate every angle with an adjoint sweep, and export OpenQASM 3 alongside existing CPU and Vulkan workflows. [Commands and worked example](https://github.com/Rahulchaube1/blyxtorch/blob/v0.5.0/SCALE.md) · [Measurements and source data](https://www.blyx-lang.space/articles/training-in-factors)
+Simulate trainable Ry/CNOT circuits, differentiate every angle with an adjoint sweep, and export OpenQASM 3 alongside existing CPU and Vulkan workflows. [Commands and worked example](https://github.com/Blyx-lang-space/blyxtorch/blob/v0.5.0/SCALE.md) · [Measurements and source data](https://www.blyx-lang.space/articles/training-in-factors)
 
 ## Use BlyxTorch in your editor
 
@@ -26,7 +26,18 @@ Install **BlyxTorch** (publisher **RahulChaube**) or download the VSIX from the 
 | [Desk sensor calibration](projects/sensor-calibration.blyx) | Train a gain and offset using BlyxTorch automatic differentiation and predict two held-out readings. [Run in the browser](https://www.blyx-lang.space/play?example=blyxtorch-sensor) |
 | [Print-queue classifier](projects/queue-classifier.blyx) | Train a dense network on 16 synthetic print jobs, evaluate six held-out jobs and predict wait categories for four new jobs. [Run in the browser](https://www.blyx-lang.space/play?example=blyxtorch-queue) |
 
-The [project workspace](https://github.com/Rahulchaube1/blyxtorch/releases/download/v0.5.0/blyxtorch-projects-0.5.0.zip) includes the CSV files, trained weights and native editor tasks. [Project instructions](projects/README.md)
+The [project workspace](https://github.com/Blyx-lang-space/blyxtorch/releases/download/v0.7.0/blyxtorch-projects-0.7.0.zip) includes the CSV files, trained weights and native editor tasks. [Project instructions](projects/README.md)
+
+## Install the Blyx package
+
+Run these commands in a Blyx project to calculate the weighted loss and gradients for two logits read from a single TSV record.
+
+```sh
+nest add blyxtorch@0.7.0
+blyxc native-run vendor/blyxtorch/window_example.blyx
+```
+
+[Source files and expected output](https://nest.blyx-lang.space/packages/blyxtorch.html#window)
 
 ## Install with a package manager
 
@@ -141,9 +152,9 @@ Within each layer, parameters are the output-by-input weight matrix in row-major
 
 ## Verification and performance
 
-The independent oracle compares predictions, per-row losses, parameter derivatives and entire multi-epoch SGD and Adam updates against CPU PyTorch in float64. Five networks cover the three objectives, all hidden activations, two hidden layers and a partial final mini-batch. The verifier also checks selected derivatives by central differences. [Verification source](https://github.com/Rahulchaube1/blyxtorch-verification/blob/367b3d68ab6247a291c28149516dc7dfc295e322/pytorch_reference.py) · [Recorded results](verification/parity.json) · [CI runs](https://github.com/Rahulchaube1/blyxtorch/actions)
+The independent oracle compares predictions, per-row losses, parameter derivatives and entire multi-epoch SGD and Adam updates against CPU PyTorch in float64. Five networks cover the three objectives, all hidden activations, two hidden layers and a partial final mini-batch. The verifier also checks selected derivatives by central differences. [Verification source](https://github.com/Blyx-lang-space/blyxtorch-verification/blob/367b3d68ab6247a291c28149516dc7dfc295e322/pytorch_reference.py) · [Recorded results](verification/parity.json) · [CI runs](https://github.com/Blyx-lang-space/blyxtorch/actions)
 
-On one Windows x64 CPU, scoring 4,096 CSV rows took 59.3 ms for a new BlyxTorch process, 3.52 s for a new Python process loading PyTorch, and 6.8 ms with PyTorch already loaded. These are medians of seven runs in rotating order. All three read the checkpoint and CSV, score the same small model and produce the same mean loss. The warm PyTorch path uses vectorized batches. GPU, larger models and training throughput need separate measurements. [Raw timings and environment](verification/score-benchmark.json) · [Benchmark harness](https://github.com/Rahulchaube1/blyxtorch-verification/blob/367b3d68ab6247a291c28149516dc7dfc295e322/bench_score.py)
+On one Windows x64 CPU, scoring 4,096 CSV rows took 59.3 ms for a new BlyxTorch process, 3.52 s for a new Python process loading PyTorch, and 6.8 ms with PyTorch already loaded. These are medians of seven runs in rotating order. All three read the checkpoint and CSV, score the same small model and produce the same mean loss. The warm PyTorch path uses vectorized batches. GPU, larger models and training throughput need separate measurements. [Raw timings and environment](verification/score-benchmark.json) · [Benchmark harness](https://github.com/Blyx-lang-space/blyxtorch-verification/blob/367b3d68ab6247a291c28149516dc7dfc295e322/bench_score.py)
 
 ## Build and contribute
 
@@ -155,7 +166,7 @@ blyxc native-run example.blyx
 blyxc native-run sequence_example.blyx
 ```
 
-On Windows compile with `-o blyxtorch.exe`. The shipped default module can be reproduced from the repository root with `blyxc native-run generate.blyx -- 2,4,1 binary tanh`. The [independent verification repository](https://github.com/Rahulchaube1/blyxtorch-verification) checks the installed binary, compares gradients and optimizer updates with CPU PyTorch, and records the scoring benchmark. Please include the model widths, input, expected output and command when reporting an issue. [Issues](https://github.com/Rahulchaube1/blyxtorch/issues) · [Blyx community](https://www.blyx-lang.space/community)
+On Windows compile with `-o blyxtorch.exe`. The shipped default module can be reproduced from the repository root with `blyxc native-run generate.blyx -- 2,4,1 binary tanh`. The [independent verification repository](https://github.com/Blyx-lang-space/blyxtorch-verification) checks the installed binary, compares gradients and optimizer updates with CPU PyTorch, and records the scoring benchmark. Please include the model widths, input, expected output and command when reporting an issue. [Issues](https://github.com/Blyx-lang-space/blyxtorch/issues) · [Blyx community](https://www.blyx-lang.space/community)
 
 BlyxTorch is an independent project by Rahul Chaube and contributors. It is distributed under your choice of the [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE) license.
 

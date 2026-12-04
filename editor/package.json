@@ -25,11 +25,11 @@
   "homepage": "https://www.blyx-lang.space/packages/blyxtorch",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Rahulchaube1/blyxtorch.git",
+    "url": "https://github.com/Blyx-lang-space/blyxtorch.git",
     "directory": "editor"
   },
   "bugs": {
-    "url": "https://github.com/Rahulchaube1/blyxtorch/issues"
+    "url": "https://github.com/Blyx-lang-space/blyxtorch/issues"
   },
   "extensionKind": [
     "workspace"
@@ -65,7 +65,7 @@
           {
             "id": "native",
             "title": "Train and evaluate a classifier",
-            "description": "Extract the starter and open BlyxTorch.code-workspace. Choose Terminal → Run Task → BlyxTorch: Evaluate print queue.\n[Download both projects](https://github.com/Rahulchaube1/blyxtorch/releases/download/v0.7.0/blyxtorch-projects-0.7.0.zip)",
+            "description": "Extract the starter and open BlyxTorch.code-workspace. Choose Terminal → Run Task → BlyxTorch: Evaluate print queue.\n[Download both projects](https://github.com/Blyx-lang-space/blyxtorch/releases/download/v0.7.0/blyxtorch-projects-0.7.0.zip)",
             "media": {
               "markdown": "walkthrough/queue.md"
             }

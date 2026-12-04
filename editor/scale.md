@@ -4,4 +4,4 @@ Each layer rotates every qubit about Y, then applies an ascending chain of neare
 
 An independent dense-matrix and parameter-shift reference checked 18 expectations and 116 partial derivatives on circuits of one through five qubits. The maximum absolute gradient discrepancy was 1.34 × 10⁻¹⁵ or less. The two-qubit training example approached −0.24999977 after 40 steps.
 
-[Native commands and compiler installation](https://github.com/Rahulchaube1/blyxtorch/blob/v0.5.0/SCALE.md)
+[Native commands and compiler installation](https://github.com/Blyx-lang-space/blyxtorch/blob/v0.5.0/SCALE.md)
